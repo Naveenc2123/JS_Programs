@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>toggle switch</title>
+    <style>
+         .dark{
+            background-color: #222;
+            color: #e6e6e6;
+        }
+     
+  button {
+    display: block;
+    margin: 0 auto; 
+    padding: 17px;
+    font-weight: bold;
+    font-size: large;
+    border-radius: 15px;
+    background-color: rgb(75, 130, 182);
+    width: 55%;
+  }
+
+    </style>
+</head>
+<body>
+    <div>
+
+        <button onclick="togglefunction()">Toggle dark mode</button>
+    </div>
+    <script>
+        function togglefunction(){
+ let element = document.body;
+            element.classList.toggle("dark");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          body {
+    background-color: rgb(73, 192, 192);
+   
+  }
+    .form {
+    background-color: white;
+    text-align: center;
+    padding: 60px;
+    max-width: 500px;
+    margin: 9rem auto;
+    border-radius: 15px;
+   text-align: center;
+  }
+  #result{
+    font-weight: bold;
+    font-size: larger;
+    padding-top: 20px;
+    color: #c74d1d;
+  }
+  #result1{
+    font-weight: bold;
+    font-size: larger;
+    padding-top: 20px;
+    color: #c74d1d;
+  }
+      #button {
+
+    padding: 17px;
+    font-weight: bold;
+    font-size: large;
+    border-radius: 15px;
+    background-color: rgb(69, 72, 73);
+    width: 60%;
+    color: white;
+  }
+    #label {
+            font-size: x-large;
+        }
+
+        #input {
+            padding: 17px;
+            font-size: large;
+            border-radius: 15px;
+            width: 50%;
+        }
+      
+         .formInput {
+            padding-top: 10px;
+            text-align: center;
+
+        }
+    </style>
+</head>
+
+<body>
+    <form class="form">
+        <h1>Cookies Counter</h1>
+        <div class="formInput">
+            <label for="input" id="label"> Enter the Input:</label>
+        </div>
+        <div class="formInput">
+            <input type="text" id="input">
+
+        </div>
+        <div class="formInput">
+
+            <button type="button" id="button">Submit</button>
+        </div>
+        <div id="result"></div>
+    </form>
+    <script>
+
+        const button = document.getElementById("button");
+        const result = document.getElementById("result")
+        button.addEventListener("click", function (event) {
+
+            let count = parseInt(getCookie("submitCount")) || 0;
+            count++;
+            setCookie("submitCount", count, 30);
+            alert("Form submitted. count: " + count)
+        });
+        window.onload = function () {
+            const current = getCookie("submitCount") || 0;
+            
+        };
+
+        function setCookie(cname, cvalue, exdays) {
+            const d = new Date();
+            d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + d.toUTCString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+        function getCookie(cname) {
+            const name = cname + "=";
+            const decodedCookie = decodeURIComponent(document.cookie);
+            const ca = decodedCookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) === 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
+
+    </script>
+</body>
+
+</html>
